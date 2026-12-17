@@ -66,6 +66,8 @@ scripts/download.sh              # ANE model (~2.1 GB) into ./models
 ```
 
 The first load compiles the decoder for the ANE (about a minute, once per macOS build). Later loads take under a second.
+Also checked on a MacBook Pro M3 Pro (36 GB, macOS 27.0.1): a 23.5 s Chinese recording transcribes correctly in 2.2 s in one
+pass and in 214 ms for the final request when streamed (`--stream`, 181–316 ms per 1 s step); first run 37 s including the compile.
 `--language auto` lets the model detect the language; `--context "names, terms"` biases it towards given words.
 
 From Python:

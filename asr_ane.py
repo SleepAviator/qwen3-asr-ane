@@ -19,6 +19,8 @@ os.environ.setdefault("MPSGRAPH_ANE_BONDED_COMPILE_MODE", "2")
 import coreai_bridge as B
 import coremltools as ct
 from transformers import AutoTokenizer, WhisperFeatureExtractor
+from transformers.utils import logging as _hf_logging
+_hf_logging.set_verbosity_error()   # quiet the 'model of type qwen3_asr' notice when loading the tokenizer / feature extractor
 
 HD, D, NEG = 128, 2048, np.float16(-30000)
 INV = 1e6 ** (-np.arange(0, HD, 2) / HD)

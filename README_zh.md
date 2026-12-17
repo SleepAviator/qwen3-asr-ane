@@ -62,6 +62,8 @@ scripts/download.sh              # ANE 模型（约 2.1 GB）下到 ./models
 ```
 
 第一次加载要为 ANE 编译解码器（约一分钟，每个 macOS 版本一次），之后加载不到一秒。
+在 MacBook Pro M3 Pro（36 GB，macOS 27.0.1）上也验证过：23.5 秒的中文录音一次转写 2.2 秒、结果正确；按流式重放（`--stream`）
+终稿 214 ms，每秒一步 181–316 ms；第一次运行含编译共 37 秒。
 `--language auto` 让模型自己判断语言；`--context "人名、术语"` 让它偏向这些词。
 
 在 Python 里用：
