@@ -1,0 +1,21 @@
+qwen3-asr-ane
+Copyright 2026 the qwen3-asr-ane authors (Luoke Labs). Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This project uses or derives from:
+
+- Qwen3-ASR-1.7B (https://huggingface.co/Qwen/Qwen3-ASR-1.7B, https://github.com/QwenLM/Qwen3-ASR),
+  Copyright 2026 Alibaba Cloud, Apache License 2.0. The released ANE weights
+  (https://huggingface.co/luokelabs/Qwen3-ASR-1.7B-CoreAI-ANE) are a converted and quantized derivative; they carry
+  their own LICENSE and NOTICE.
+- mlx-community/Qwen3-ASR-1.7B-8bit (https://huggingface.co/mlx-community/Qwen3-ASR-1.7B-8bit), Apache License 2.0:
+  the source checkpoint the export and quantization read.
+- ANEMLL Forge (https://github.com/Anemll/anemll-forge), Copyright (c) 2026 ANEMLL contributors, MIT License.
+  Not vendored: scripts/setup.sh clones it into third_party/. Used for the Core AI Swift bridge (coreai/swift_bridge)
+  and the LUT / GPTQ helpers (scripts/qwen3_lut_common.py); export/decoder.py follows its host-owned-KV chunk design.
+- mlx-audio (https://github.com/Blaizzy/mlx-audio), MIT License: GPU baseline (eval/gpu_mlx.py); the prompt format and
+  the padding of the last audio chunk follow its Qwen3-ASR implementation.
+- MLX (https://github.com/ml-explore/mlx), MIT License.
+- Hugging Face transformers (Apache-2.0): tokenizer and WhisperFeatureExtractor.
+- shibing624/alpaca-zh (https://huggingface.co/datasets/shibing624/alpaca-zh): source sentences for the synthetic
+  calibration audio (quant/calib_tts.py downloads it; nothing from it is stored in this repository).
+- luoke-bench (https://github.com/luokelabs/luoke-bench): voice test sets and scorer used by eval/ (cloned on request).

@@ -1,0 +1,14 @@
+# tested on macOS 27.0.1 (26A434), Python 3.13, Mac mini M6 32 GB
+# runtime (asr_ane.py, transcribe.py)
+coremltools==9.0
+numpy==2.3.5
+transformers==5.12.1
+tokenizers==0.22.2
+huggingface_hub>=1.19
+# export / quantization (export/, quant/)
+coreai-core==1.0.0b2
+coreai-torch==0.4.2
+coreai-opt==0.2.1
+torch==2.11.0
+safetensors==0.7.0
+# GPU baseline (eval/gpu_mlx.py): scripts/setup.sh --gpu adds mlx==0.32.4 and mlx-audio==0.5.7
